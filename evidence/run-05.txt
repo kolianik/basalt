@@ -1,0 +1,79 @@
+basalt-bench stderr
+
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine.log)
+basalt-bench: loading 52.0 GiB
+basalt-bench: loading weights 52.0 / 52.0 GiB done (9 s)
+basalt-bench: engine ready in 10 s
+  run 1 conv    247.4 tok/s, 1200 tokens
+  run 1 struct  1070.8 tok/s, 7447 tokens
+  run 1 prose   252.3 tok/s, 1200 tokens
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-1.log)
+basalt-bench: loading 52.0 GiB
+basalt-bench: loading weights 52.0 / 52.0 GiB done (8 s)
+basalt-bench: engine ready in 10 s
+  run 1 pp16384 14856 tokens, 11856 t/s engine, 10289 t/s wall
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-2.log)
+basalt-bench: loading 52.0 GiB
+basalt-bench: loading weights 52.0 / 52.0 GiB done (9 s)
+basalt-bench: engine ready in 10 s
+  run 1 pp65536 59331 tokens, 6581 t/s engine, 6443 t/s wall
+basalt-bench: the run was written to /out/runs/mistral-5-nano/959cf8e9ca09.json; review it, commit it and open a pull request (docs/community.md)
+
+basalt-bench stdout
+
+basalt-bench  build c9873e392d  power limit 525 W
+
+| test      |   t/s | accept % | draft len |
+| --------- | ----: | -------: | --------: |
+| pp16384   | 11856 |        - |         - |
+| pp65536   |  6581 |        - |         - |
+| tg conv   |   247 |     48.7 |      1.77 |
+| tg struct |  1071 |     94.6 |     16.91 |
+| tg prose  |   252 |     49.0 |      1.29 |
+
+hardware (measured before the engine starts)
+  CPU   Intel Core i7-14700K, 20 cores
+  RAM   read 80.4 GB/s
+  GPU   RTX 5090  PCIe 5.0 x8  host-to-device 24.9 GB/s
+
+community-1: prefill 16K 11856.3 t/s (1.3 s), prefill 64K 6581.4 t/s (9.0 s), decode 594.5 t/s (9847 tokens in 16.6 s), each measured cold
+
+COMMUNITY ROW:
+{
+  "submitter": "kolianik",
+  "date": "2026-12-22",
+  "commit": "c9873e392d",
+  "engine_version": "0.10.0",
+  "preset": "community-1",
+  "model": "Mistral-5-Nano",
+  "gpus": [
+    {
+      "name": "RTX 5090",
+      "vram_gib": 32,
+      "power_w": 525,
+      "pcie": "5.0 x8",
+      "h2d_gbps": 24.9,
+      "sm_mhz": 2992,
+      "mem_mhz": 15051
+    }
+  ],
+  "ram_gib": 125,
+  "cpu": "Intel Core i7-14700K, 20 cores",
+  "ram_gbps": 80.4,
+  "os": "Linux",
+  "quant": "MXFP4",
+  "kv": "int8",
+  "prefill_16k_tps": 11856.3,
+  "prefill_64k_tps": 6581.4,
+  "decode_tps": 594.5,
+  "decode_conv_tps": 247.4,
+  "decode_struct_tps": 1070.8,
+  "decode_prose_tps": 252.3,
+  "accept_conv_pct": 48.7,
+  "accept_struct_pct": 94.6,
+  "accept_prose_pct": 49.0,
+  "draft_len_conv": 1.8,
+  "draft_len_struct": 16.9,
+  "draft_len_prose": 1.3,
+  "engine_args": "--gpu 0 --max-context 59375 --kv int8"
+}
