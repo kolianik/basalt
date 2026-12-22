@@ -1,0 +1,21 @@
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 28.7 GiB
+basalt-bench: loading weights 28.7 / 28.7 GiB done (5 s)
+basalt-bench: engine ready in 14 s
+  run 1 conv    653.3 tok/s, 867 tokens
+  run 1 struct  1526.8 tok/s, 7230 tokens
+  run 1 prose   552.6 tok/s, 962 tokens
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-1.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 28.7 GiB
+basalt-bench: loading weights 28.7 / 28.7 GiB done (5 s)
+basalt-bench: engine ready in 8 s
+  run 1 pp16384 16676 tokens, 33894 t/s engine, 32948 t/s wall
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-2.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 28.7 GiB
+basalt-bench: loading weights 28.7 / 28.7 GiB done (5 s)
+basalt-bench: engine ready in 8 s
+  run 1 pp65536 66617 tokens, 34915 t/s engine, 34536 t/s wall
+basalt-bench: the run was written to /out/runs/qwen4-35b-a3b/4fe3a9b52cff.json; review it, commit it and open a pull request (docs/community.md)
