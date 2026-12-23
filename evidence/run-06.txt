@@ -1,0 +1,82 @@
+basalt-bench stderr
+
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine.log)
+basalt-bench: loading 18.4 GiB
+basalt-bench: loading weights 18.4 / 18.4 GiB done (3 s)
+basalt-bench: engine ready in 4 s
+basalt-bench: note: the token embedding (2.37 GiB) stays in page-locked host RAM by design; not counted as spill
+  run 1 conv    350.4 tok/s, 1200 tokens
+  run 1 struct  955.0 tok/s, 7630 tokens
+  run 1 prose   244.8 tok/s, 1200 tokens
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-1.log)
+basalt-bench: loading 18.4 GiB
+basalt-bench: loading weights 18.4 / 18.4 GiB done (3 s)
+basalt-bench: engine ready in 4 s
+basalt-bench: note: the token embedding (2.37 GiB) stays in page-locked host RAM by design; not counted as spill
+  run 1 pp16384 16676 tokens, 15243 t/s engine, 14896 t/s wall
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-2.log)
+basalt-bench: loading 18.4 GiB
+basalt-bench: loading weights 18.4 / 18.4 GiB done (3 s)
+basalt-bench: engine ready in 4 s
+basalt-bench: note: the token embedding (2.37 GiB) stays in page-locked host RAM by design; not counted as spill
+  run 1 pp65536 66617 tokens, 10859 t/s engine, 10795 t/s wall
+basalt-bench: the run was written to /out/runs/qwen3.8-27b/82e00b50f9ee.json; review it, commit it and open a pull request (docs/community.md)
+
+basalt-bench stdout
+
+basalt-bench  build c9724bfbc9  power limit 525 W
+
+| test      |   t/s | accept % | draft len |
+| --------- | ----: | -------: | --------: |
+| pp16384   | 15243 |        - |         - |
+| pp65536   | 10859 |        - |         - |
+| tg conv   |   350 |     45.7 |      7.15 |
+| tg struct |   955 |     86.6 |     14.38 |
+| tg prose  |   245 |     35.8 |      5.33 |
+
+hardware (measured before the engine starts)
+  CPU   Intel Core i7-14700K, 20 cores
+  RAM   read 78.3 GB/s
+  GPU   RTX 5090  PCIe 5.0 x8  host-to-device 24.5 GB/s
+
+community-1: prefill 16K 15243.1 t/s (1.1 s), prefill 64K 10858.5 t/s (6.1 s), decode 614.7 t/s (10030 tokens in 16.3 s), each measured cold
+
+COMMUNITY ROW:
+{
+  "submitter": "kolianik",
+  "date": "2026-12-23",
+  "commit": "c9724bfbc9",
+  "engine_version": "0.11.0",
+  "preset": "community-1",
+  "model": "Qwen3.8-27B",
+  "gpus": [
+    {
+      "name": "RTX 5090",
+      "vram_gib": 32,
+      "power_w": 525,
+      "pcie": "5.0 x8",
+      "h2d_gbps": 24.5,
+      "sm_mhz": 2902,
+      "mem_mhz": 15051
+    }
+  ],
+  "ram_gib": 125,
+  "cpu": "Intel Core i7-14700K, 20 cores",
+  "ram_gbps": 78.3,
+  "os": "Linux",
+  "quant": "NVFP4",
+  "kv": "int8",
+  "prefill_16k_tps": 15243.1,
+  "prefill_64k_tps": 10858.5,
+  "decode_tps": 614.7,
+  "decode_conv_tps": 350.4,
+  "decode_struct_tps": 955.0,
+  "decode_prose_tps": 244.8,
+  "accept_conv_pct": 45.7,
+  "accept_struct_pct": 86.6,
+  "accept_prose_pct": 35.8,
+  "draft_len_conv": 7.1,
+  "draft_len_struct": 14.4,
+  "draft_len_prose": 5.3,
+  "engine_args": "--gpu 0 --max-context 66661 --kv int8"
+}
