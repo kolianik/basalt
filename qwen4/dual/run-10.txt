@@ -1,0 +1,32 @@
+[basalt-bench]
+basalt-bench: engine ready in 5 s
+run 1 conv    732.2 tok/s, 922 tokens
+run 1 struct  1587.0 tok/s, 7230 tokens
+run 1 prose   589.2 tok/s, 1075 tokens
+basalt-bench: engine ready in 5 s
+run 1 pp16384 16676 tokens, 11819 t/s engine, 11733 t/s wall
+basalt-bench: engine ready in 5 s
+run 1 pp65536 66617 tokens, 12614 t/s engine, 12582 t/s wall
+
+[decode]
+basalt generate: gpu-mode tensor: GPU 0 (RTX 5090) and GPU 1 (RTX 5090) link over host memory
+basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 12.6 MiB on the device
+basalt generate: TP=2 MoE sliced & uploaded 10240 half-experts/GPU (8.44 GiB/GPU) in 1.07s (17.0 GB/s); slot 0 verified on both ranks; free VRAM CUDA0 19.98 GiB, CUDA1 20.63 GiB
+basalt generate: TP=2 MoE residency: rank 0 10240 + rank 1 10240 half-experts (100% resident on both GPUs, 0 misses)
+basalt serve: prompt 38 tokens = 0 reused + 38 read in 20 ms (1874.8 tok/s), net read in 20 ms (1875.7 tok/s), 922 generated in 1259 ms (732.2 tok/s), drafts accepted 598 of 970, 1 checkpoints
+basalt serve: prompt 98 tokens = 0 reused + 98 read in 62 ms (1583.1 tok/s), net read in 52 ms (1880.1 tok/s), 7230 generated in 4556 ms (1587.0 tok/s), drafts accepted 6265 of 6666, 1 checkpoints
+basalt serve: prompt 19 tokens = 0 reused + 19 read in 45 ms (418.9 tok/s), net read in 9 ms (2107.5 tok/s), 1075 generated in 1824 ms (589.2 tok/s), drafts accepted 563 of 1087, 1 checkpoints
+
+[16K]
+basalt generate: gpu-mode tensor: GPU 0 (RTX 5090) and GPU 1 (RTX 5090) link over host memory
+basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 12.6 MiB on the device
+basalt generate: TP=2 MoE sliced & uploaded 10240 half-experts/GPU (8.44 GiB/GPU) in 1.01s (18.0 GB/s); slot 0 verified on both ranks; free VRAM CUDA0 19.98 GiB, CUDA1 20.63 GiB
+basalt generate: TP=2 MoE residency: rank 0 10240 + rank 1 10240 half-experts (100% resident on both GPUs, 0 misses)
+basalt serve: prompt 16676 tokens = 0 reused + 16676 read in 1411 ms (11815.8 tok/s), net read in 1411 ms (11815.8 tok/s), 32 generated in 61 ms (527.6 tok/s), drafts accepted 16 of 31, 1 checkpoints
+
+[64K]
+basalt generate: gpu-mode tensor: GPU 0 (RTX 5090) and GPU 1 (RTX 5090) link over host memory
+basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 12.6 MiB on the device
+basalt generate: TP=2 MoE sliced & uploaded 10240 half-experts/GPU (8.44 GiB/GPU) in 1.01s (17.9 GB/s); slot 0 verified on both ranks; free VRAM CUDA0 19.98 GiB, CUDA1 20.63 GiB
+basalt generate: TP=2 MoE residency: rank 0 10240 + rank 1 10240 half-experts (100% resident on both GPUs, 0 misses)
+basalt serve: prompt 66617 tokens = 0 reused + 66617 read in 5281 ms (12613.4 tok/s), net read in 5281 ms (12613.5 tok/s), 1 generated in 7 ms (141.4 tok/s), drafts accepted 0 of 0, 1 checkpoints

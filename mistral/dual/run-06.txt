@@ -1,0 +1,29 @@
+[basalt-bench]
+basalt-bench: engine ready in 12 s
+run 1 conv    392.2 tok/s, 1200 tokens
+run 1 struct  1489.9 tok/s, 7447 tokens
+run 1 prose   397.7 tok/s, 1200 tokens
+basalt-bench: engine ready in 12 s
+run 1 pp16384 14856 tokens, 8734 t/s engine, 7443 t/s wall
+basalt-bench: engine ready in 14 s
+run 1 pp65536 59331 tokens, 15634 t/s engine, 14347 t/s wall
+
+[decode]
+basalt mistral5: expert homes of 512 per layer: main card 0, second card 335, RAM 177, file 0; main card copies 272 (26604 MiB free as the tier opened)
+basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 54.80 GiB on the cards (607 of 512 a layer), 24.55 GiB in RAM, embedding 1.50 GiB in RAM; context 59375, int8 KV, MTP drafts 3
+basalt mistral5: warning: peer exchange through the host: cards 0 and 1 cannot reach each other
+basalt serve: prompt 39 tokens = 0 reused + 39 read in 51 ms (758.3 tok/s), net read in 51 ms (758.4 tok/s), 1200 generated in 3065 ms (391.6 tok/s), drafts accepted 586 of 1300, 1 checkpoints
+basalt serve: prompt 97 tokens = 0 reused + 97 read in 55 ms (1772.9 tok/s), net read in 50 ms (1949.9 tok/s), 7447 generated in 5003 ms (1488.5 tok/s), drafts accepted 6808 of 6982, 1 checkpoints
+basalt serve: prompt 22 tokens = 0 reused + 22 read in 27 ms (803.3 tok/s), net read in 17 ms (1296.1 tok/s), 1200 generated in 3022 ms (397.0 tok/s), drafts accepted 571 of 1096, 1 checkpoints
+
+[16K]
+basalt mistral5: expert homes of 512 per layer: main card 0, second card 335, RAM 177, file 0; main card copies 272 (26604 MiB free as the tier opened)
+basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 54.80 GiB on the cards (607 of 512 a layer), 24.55 GiB in RAM, embedding 1.50 GiB in RAM; context 59375, int8 KV, MTP drafts 3
+basalt mistral5: warning: peer exchange through the host: cards 0 and 1 cannot reach each other
+basalt serve: prompt 14856 tokens = 0 reused + 14856 read in 1962 ms (7572.9 tok/s), net read in 1962 ms (7573.0 tok/s), 32 generated in 124 ms (258.4 tok/s), drafts accepted 15 of 43, 1 checkpoints
+
+[64K]
+basalt mistral5: expert homes of 512 per layer: main card 0, second card 335, RAM 177, file 0; main card copies 272 (26604 MiB free as the tier opened)
+basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 54.80 GiB on the cards (607 of 512 a layer), 24.55 GiB in RAM, embedding 1.50 GiB in RAM; context 59375, int8 KV, MTP drafts 3
+basalt mistral5: warning: peer exchange through the host: cards 0 and 1 cannot reach each other
+basalt serve: prompt 59331 tokens = 0 reused + 59331 read in 4105 ms (14452.3 tok/s), net read in 4105 ms (14452.3 tok/s), 1 generated in 25 ms (40.2 tok/s), drafts accepted 0 of 0, 1 checkpoints

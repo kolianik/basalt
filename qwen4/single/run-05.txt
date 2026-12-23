@@ -1,0 +1,23 @@
+[basalt-bench]
+basalt-bench: engine ready in 7 s
+run 1 conv    721.2 tok/s, 956 tokens
+run 1 struct  1545.6 tok/s, 7230 tokens
+run 1 prose   525.8 tok/s, 1200 tokens
+basalt-bench: engine ready in 7 s
+run 1 pp16384 16676 tokens, 33553 t/s engine, 32617 t/s wall
+basalt-bench: engine ready in 7 s
+run 1 pp65536 66617 tokens, 34696 t/s engine, 34310 t/s wall
+
+[decode]
+basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 12.6 MiB on the device
+basalt serve: prompt 38 tokens = 0 reused + 38 read in 19 ms (1967.7 tok/s), net read in 19 ms (1973.3 tok/s), 956 generated in 1326 ms (721.2 tok/s), drafts accepted 626 of 964, 1 checkpoints
+basalt serve: prompt 98 tokens = 0 reused + 98 read in 42 ms (2314.4 tok/s), net read in 33 ms (2970.4 tok/s), 7230 generated in 4678 ms (1545.6 tok/s), drafts accepted 6268 of 6656, 1 checkpoints
+basalt serve: prompt 19 tokens = 0 reused + 19 read in 45 ms (422.7 tok/s), net read in 9 ms (2157.9 tok/s), 1200 generated in 2282 ms (525.8 tok/s), drafts accepted 578 of 1179, 1 checkpoints
+
+[16K]
+basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 12.6 MiB on the device
+basalt serve: prompt 16676 tokens = 0 reused + 16676 read in 501 ms (33304.4 tok/s), net read in 501 ms (33305.8 tok/s), 32 generated in 55 ms (581.8 tok/s), drafts accepted 21 of 35, 1 checkpoints
+
+[64K]
+basalt dflash2: lane 0: 8 tap rows (8 scratch, device taps), 12.6 MiB on the device
+basalt serve: prompt 66617 tokens = 0 reused + 66617 read in 1924 ms (34632.2 tok/s), net read in 1924 ms (34632.6 tok/s), 1 generated in 8 ms (128.6 tok/s), drafts accepted 0 of 0, 1 checkpoints
