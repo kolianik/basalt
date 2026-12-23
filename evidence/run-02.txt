@@ -1,0 +1,112 @@
+basalt-bench stderr
+
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine.log)
+basalt-bench: loading 52.0 GiB
+basalt-bench: loading 51.5 / 52.0 GiB (99%)
+basalt-bench: loading weights 52.0 / 52.0 GiB done (12 s)
+basalt-bench: engine ready in 13 s
+  run 1 conv    395.5 tok/s, 1200 tokens
+  run 1 struct  1986.1 tok/s, 7450 tokens
+  run 1 prose   406.2 tok/s, 1200 tokens
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-1.log)
+basalt-bench: loading 52.0 GiB
+basalt-bench: loading weights 52.0 / 52.0 GiB done (9 s)
+basalt-bench: engine ready in 13 s
+  run 1 pp16384 14856 tokens, 12986 t/s engine, 10101 t/s wall
+basalt-bench: starting /opt/basalt/bin/basalt (log: /out/logs/engine-2.log)
+basalt-bench: loading 52.0 GiB
+basalt-bench: loading 51.5 / 52.0 GiB (99%)
+basalt-bench: loading weights 52.0 / 52.0 GiB done (12 s)
+basalt-bench: engine ready in 13 s
+  run 1 pp65536 59331 tokens, 18962 t/s engine, 16953 t/s wall
+basalt-bench: the run was written to /out/runs/mistral-5-nano/959cf8e9ca09.json; review it, commit it and open a pull request (docs/community.md)
+
+basalt-bench stdout
+
+basalt-bench  build c9724bfbc9  power limit 525 W
+
+| test      |   t/s | accept % | draft len |
+| --------- | ----: | -------: | --------: |
+| pp16384   | 12986 |        - |         - |
+| pp65536   | 18962 |        - |         - |
+| tg conv   |   395 |     51.9 |      1.82 |
+| tg struct |  1986 |     97.3 |     17.24 |
+| tg prose  |   406 |     50.0 |      1.72 |
+
+hardware (measured before the engine starts)
+  CPU   Intel Core i7-14700K, 20 cores
+  RAM   read 77.9 GB/s
+  GPU   RTX 5090  PCIe 5.0 x8  host-to-device 24.8 GB/s
+
+community-1: prefill 16K 12986.0 t/s (1.1 s), prefill 64K 18961.6 t/s (3.1 s), decode 1011.3 t/s (9850 tokens in 9.7 s), each measured cold
+
+COMMUNITY ROW:
+{
+  "submitter": "kolianik",
+  "date": "2026-12-23",
+  "commit": "c9724bfbc9",
+  "engine_version": "0.11.0",
+  "preset": "community-1",
+  "model": "Mistral-5-Nano",
+  "gpus": [
+    {
+      "name": "RTX 5090",
+      "vram_gib": 32,
+      "power_w": 525,
+      "pcie": "5.0 x8",
+      "h2d_gbps": 24.8,
+      "sm_mhz": 2977,
+      "mem_mhz": 15051
+    }
+  ],
+  "ram_gib": 125,
+  "cpu": "Intel Core i7-14700K, 20 cores",
+  "ram_gbps": 77.9,
+  "os": "Linux",
+  "quant": "MXFP4",
+  "kv": "int8",
+  "prefill_16k_tps": 12986.0,
+  "prefill_64k_tps": 18961.6,
+  "decode_tps": 1011.3,
+  "decode_conv_tps": 395.5,
+  "decode_struct_tps": 1986.1,
+  "decode_prose_tps": 406.2,
+  "accept_conv_pct": 51.9,
+  "accept_struct_pct": 97.3,
+  "accept_prose_pct": 50.0,
+  "draft_len_conv": 1.8,
+  "draft_len_struct": 17.2,
+  "draft_len_prose": 1.7,
+  "engine_args": "--gpu 0 --max-context 59375 --kv int8"
+}
+
+engine.log excerpts
+
+basalt mistral5: expert homes of 512 per layer: main card 0, second card 0, RAM 512, file 0; main card copies 273 (26604 MiB free as the tier opened)
+basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 24.64 GiB on the cards (273 of 512 a layer), 46.31 GiB in RAM, embedding 1.50 GiB in RAM; context 59375, int8 KV, MTP drafts 3
+basalt mistral5: sparse column-major W_down: 29 layers x 512 experts permuted in 1.27 s
+basalt mistral5: VRAM expert tier seed: 7917 of 7917 copy slots filled from the 512 experts a layer held in RAM
+basalt: expert pool: 19 active workers (measured 13: 11.428 ms/GB, 19: 11.145 ms/GB)
+basalt serve: decode expert cache hit rate: 94.3% (352864 hits / 374124 lookups)
+basalt serve: decode expert cache hit rate: 96.6% (775070 hits / 802729 lookups)
+basalt serve: decode expert cache hit rate: 95.2% (329243 hits / 345741 lookups)
+basalt mistral5: TIER final: 1538400 lookups: 95.5% VRAM, 0.0% second card, 0.0% bus copy, 4.5% CPU (file 0.0%); promoted 14057, dropped 0, bus 50%/50%
+basalt mistral5: TIER final: the CPU pool's batches: 243436 MB in 2568.7 ms, 94.8 GB/s
+
+engine-1.log excerpts
+
+basalt mistral5: expert homes of 512 per layer: main card 0, second card 0, RAM 512, file 0; main card copies 273 (26604 MiB free as the tier opened)
+basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 24.64 GiB on the cards (273 of 512 a layer), 46.31 GiB in RAM, embedding 1.50 GiB in RAM; context 59375, int8 KV, MTP drafts 3
+basalt mistral5: sparse column-major W_down: 29 layers x 512 experts permuted in 1.36 s
+basalt mistral5: VRAM expert tier seed: 7917 of 7917 copy slots filled from the 512 experts a layer held in RAM
+basalt serve: decode expert cache hit rate: 86.0% (7812 hits / 9082 lookups)
+basalt mistral5: TIER final: 9762 lookups: 86.3% VRAM, 0.0% second card, 0.0% bus copy, 13.7% CPU (file 0.0%); promoted 374, dropped 0, bus 50%/50%
+basalt mistral5: TIER final: the CPU pool's batches: 4876 MB in 58.0 ms, 84.1 GB/s
+
+engine-2.log excerpts
+
+basalt mistral5: expert homes of 512 per layer: main card 0, second card 0, RAM 512, file 0; main card copies 273 (26604 MiB free as the tier opened)
+basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 24.64 GiB on the cards (273 of 512 a layer), 46.31 GiB in RAM, embedding 1.50 GiB in RAM; context 59375, int8 KV, MTP drafts 3
+basalt mistral5: sparse column-major W_down: 29 layers x 512 experts permuted in 1.27 s
+basalt mistral5: VRAM expert tier seed: 7917 of 7917 copy slots filled from the 512 experts a layer held in RAM
+basalt mistral5: prompt path: passes of 2 chunks of 16384 rows (the experts off the card copied in once a pass)

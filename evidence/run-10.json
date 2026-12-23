@@ -1,0 +1,38 @@
+{
+  "submitter": "kolianik",
+  "date": "2026-12-23",
+  "commit": "c9724bfbc9",
+  "engine_version": "0.11.0",
+  "preset": "community-1",
+  "model": "Mistral-5-Nano",
+  "gpus": [
+    {
+      "name": "RTX 5090",
+      "vram_gib": 32,
+      "power_w": 525,
+      "pcie": "5.0 x8",
+      "h2d_gbps": 24.4,
+      "sm_mhz": 3000,
+      "mem_mhz": 15051
+    }
+  ],
+  "ram_gib": 125,
+  "cpu": "Intel Core i7-14700K, 20 cores",
+  "ram_gbps": 64.2,
+  "os": "Linux",
+  "quant": "MXFP4",
+  "kv": "int8",
+  "prefill_16k_tps": 13181.9,
+  "prefill_64k_tps": 19004.2,
+  "decode_tps": 959.8,
+  "decode_conv_tps": 395.5,
+  "decode_struct_tps": 1872.5,
+  "decode_prose_tps": 353.1,
+  "accept_conv_pct": 47.8,
+  "accept_struct_pct": 96.7,
+  "accept_prose_pct": 43.8,
+  "draft_len_conv": 2.0,
+  "draft_len_struct": 17.4,
+  "draft_len_prose": 1.8,
+  "engine_args": "--gpu 0 --max-context 59375 --kv int8"
+}
